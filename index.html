@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTCsafe Portal - Pateros Technological College</title>
+
+  <!-- PUT YOUR FAVICON FILE PATH HERE (e.g., "images/logopic.png" or "ptc-logo.png") -->
+  <link rel="icon" type="image/png" href="images/logopic.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="alert-banner" class="alert-banner hidden"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-wrap" onclick="handleBrandClick(event)">
+        <!-- PUT YOUR HEADER LOGO FILE PATH HERE (automatically hides if file is not added yet) -->
+        <img
+          src="images/logopic.png"
+          alt="PTC Logo"
+          class="brand-logo-img"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-title">PTCsafe Portal</span>
+      </a>
+      <nav id="topbar-nav" class="topbar-links"></nav>
+    </div>
+  </header>
+
+  <main id="top" class="page-body">
+    <!-- =========================================================
+         VIEW 1: LANDING & PORTAL LOGIN PAGE
+         ========================================================= -->
+    <section id="view-home" class="view-section">
+      <div class="container">
+        <div class="split-portal-grid">
+          <!-- Left Welcome & SafeSpace Overview Box -->
+          <div class="box-card intro-card">
+            <h1>Student Incident Reporting System</h1>
+            <p>
+              Welcome to <strong>PTCsafe Portal</strong>. This platform allows students of
+              Pateros Technological College to safely report bullying, harassment,
+              cyberbullying, and other campus safety concerns.
+            </p>
+            <p>
+              All reports are handled confidentially by the <strong>PTC Guidance Office</strong>
+              and authorized <strong>Student Services</strong> personnel. You may choose to submit
+              your report with your student details or anonymously.
+            </p>
+            <div class="safe-notice-box">
+              <strong>SafeSpace Commitment (SDG 3 &amp; Anti-Bullying Policy):</strong>
+              Every PTC learner deserves a safe, respectful, and supportive campus environment.
+              If you experience or witness abuse, report early so Student Services can assist you.
+            </div>
+          </div>
+
+          <!-- Right Portal Login Box -->
+          <div class="box-card login-card">
+            <h2>Portal Login</h2>
+
+            <div class="form-group">
+              <label for="login-role-select">Login As:</label>
+              <select id="login-role-select" onchange="switchLoginFormRole()">
+                <option value="student">Student</option>
+                <option value="services">Student Services</option>
+                <option value="admin">System Admin</option>
+              </select>
+            </div>
+
+            <!-- STUDENT LOGIN FORM -->
+            <form id="form-login-student" onsubmit="handleStudentLogin(event)" novalidate>
+              <div class="form-group">
+                <label for="login-stu-name">Student Full Name:</label>
+                <input type="text" id="login-stu-name" placeholder="Enter your full name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="login-stu-id">Student ID:</label>
+                <input type="text" id="login-stu-id" class="uppercase-field" placeholder="e.g., 26BSIT-1234" required />
+              </div>
+
+              <div class="form-group">
+                <label for="login-stu-pass">Password:</label>
+                <input type="password" id="login-stu-pass" placeholder="Enter your password" required />
+              </div>
+
+              <div id="err-login-student" class="error-box hidden"></div>
+
+              <button type="submit" class="btn-green-full">Log In</button>
+            </form>
+
+            <!-- STUDENT SERVICES LOGIN FORM -->
+            <form id="form-login-services" class="hidden" onsubmit="handleServicesLogin(event)" novalidate>
+              <div class="form-group">
+                <label for="login-srv-name">Personnel Full Name:</label>
+                <input type="text" id="login-srv-name" placeholder="Enter your full name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="login-srv-role">Student Services Role:</label>
+                <select id="login-srv-role" required>
+                  <option value="">-- Select Official Role --</option>
+                  <option value="Guidance Office Personnel">Guidance Office Personnel</option>
+                  <option value="Student Council Personnel">Student Council Personnel</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="login-srv-id">Personnel ID:</label>
+                <input type="text" id="login-srv-id" class="uppercase-field" placeholder="e.g., GO-1001 or SC-2001" required />
+              </div>
+
+              <div class="form-group">
+                <label for="login-srv-pass">Password:</label>
+                <input type="password" id="login-srv-pass" placeholder="Enter your password" required />
+              </div>
+
+              <div id="err-login-services" class="error-box hidden"></div>
+
+              <button type="submit" class="btn-green-full">Log In</button>
+            </form>
+
+            <!-- SYSTEM ADMIN LOGIN FORM -->
+            <form id="form-login-admin" class="hidden" onsubmit="handleAdminLogin(event)" novalidate>
+              <div class="form-group">
+                <label for="login-adm-name">Administrator Name:</label>
+                <input type="text" id="login-adm-name" placeholder="Enter administrator name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="login-adm-id">Admin ID:</label>
+                <input type="text" id="login-adm-id" class="uppercase-field" placeholder="Enter Admin ID" required />
+              </div>
+
+              <div class="form-group">
+                <label for="login-adm-pass">Password:</label>
+                <input type="password" id="login-adm-pass" placeholder="Enter password" required />
+              </div>
+
+              <div id="err-login-admin" class="error-box hidden"></div>
+
+              <button type="submit" class="btn-green-full">Log In</button>
+            </form>
+
+            <p class="login-footer-text">
+              New student or personnel?
+              <a href="#register" onclick="openRegisterView(event)">Register using COR / ID</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-STEP PROCESS CARDS -->
+        <div id="how-it-works" class="three-col-steps">
+          <div class="box-card step-card">
+            <h3>1. Verify Account</h3>
+            <p>
+              Sign up using your PTC ID number (e.g., 26BSIT-1234) and upload your School ID or
+              Certificate of Registration (COR) for System Admin approval.
+            </p>
+          </div>
+
+          <div class="box-card step-card">
+            <h3>2. Submit Report</h3>
+            <p>
+              Fill out the incident form or request a counseling session. You may attach screenshots
+              or evidence and choose to submit anonymously.
+            </p>
+          </div>
+
+          <div class="box-card step-card">
+            <h3>3. Track Status</h3>
+            <p>
+              Log in anytime to check updates on your submitted report, view Guidance Office notes,
+              and monitor case resolution.
+            </p>
+          </div>
+        </div>
+
+        <!-- ABOUT & SAFESPACE INFORMATION -->
+        <div id="about-section" class="box-card about-section-card">
+          <div class="about-grid">
+            <div>
+              <h2>About PTCsafe Portal</h2>
+              <p>
+                <strong>PTCsafe Portal</strong> is a web-based anti-bullying and violence reporting
+                and monitoring system developed for Pateros Technological College students. Inspired
+                by school safety initiatives such as Project BRAVE, it gives learners a direct,
+                structured, and confidential channel to report incidents without fear of retaliation.
+              </p>
+              <p>
+                <strong>Forms of Bullying &amp; Violence Covered:</strong>
+              </p>
+              <ul class="plain-list">
+                <li><strong>Physical Bullying:</strong> Hitting, pushing, tripping, or damaging personal belongings.</li>
+                <li><strong>Verbal &amp; Psychological Bullying:</strong> Name-calling, insults, threats, and intimidation.</li>
+                <li><strong>Cyberbullying:</strong> Online harassment, humiliating posts, or group chat threats.</li>
+                <li><strong>Social / Relational Bullying:</strong> Deliberate exclusion, rumor-spreading, or public shaming.</li>
+              </ul>
+            </div>
+
+            <div class="hotline-box">
+              <h3>Campus &amp; Support Hotlines</h3>
+              <p class="small-muted">Need immediate assistance? Contact our support offices:</p>
+              <table class="data-table compact-table">
+                <tbody>
+                  <tr>
+                    <td><strong>PTC Guidance Office</strong></td>
+                    <td>Local 104 (Ground Floor)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>PTC Student Council</strong></td>
+                    <td>Student Affairs Office</td>
+                  </tr>
+                  <tr>
+                    <td><strong>PTC Campus Security</strong></td>
+                    <td>(02) 8642-5100</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NCMH Crisis Hotline</strong></td>
+                    <td>1553 (24/7 Toll-Free)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pateros PNP WCPD</strong></td>
+                    <td>911 / (02) 8641-1225</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: REGISTRATION PAGE
+         ========================================================= -->
+    <section id="view-register" class="view-section hidden">
+      <div class="container narrow-container">
+        <div class="box-card">
+          <div class="section-header-row">
+            <h2>Account Registration</h2>
+            <a href="#login" class="link-green" onclick="backToHomeLogin(event)">&larr; Back to Login</a>
+          </div>
+          <p class="small-muted">
+            Register an account below. New accounts require verification by the
+            <strong>System Administrator</strong> before you can log in.
+          </p>
+
+          <div class="tab-strip">
+            <button type="button" id="reg-tab-student" class="tab-btn active" onclick="switchRegisterTab('student')">
+              Student Registration
+            </button>
+            <button type="button" id="reg-tab-services" class="tab-btn" onclick="switchRegisterTab('services')">
+              Student Services Registration
+            </button>
+          </div>
+
+          <!-- STUDENT REGISTRATION FORM -->
+          <form id="form-register-student" onsubmit="handleStudentRegister(event)" novalidate>
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="reg-stu-name">Full Name (Last Name, First Name, M.I.) *</label>
+                <input type="text" id="reg-stu-name" placeholder="e.g., Dela Cruz, Juan A." required />
+              </div>
+
+              <div class="form-group">
+                <label for="reg-stu-id">Student ID Number *</label>
+                <input type="text" id="reg-stu-id" class="uppercase-field" placeholder="e.g., 26BSIT-1234" required />
+                <span class="field-hint">Format: YYCOURSE-XXXX (e.g., 26BSIT-1234)</span>
+              </div>
+            </div>
+
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="reg-stu-course">Program / Course &amp; Year Level *</label>
+                <select id="reg-stu-course" required>
+                  <option value="">-- Select Program &amp; Year --</option>
+                  <option value="BSIT - 1st Year">BSIT - 1st Year</option>
+                  <option value="BSIT - 2nd Year">BSIT - 2nd Year</option>
+                  <option value="BSIT - 3rd Year">BSIT - 3rd Year</option>
+                  <option value="BSIT - 4th Year">BSIT - 4th Year</option>
+                  <option value="BSOA - 1st Year">BSOA - 1st Year</option>
+                  <option value="BSOA - 2nd Year">BSOA - 2nd Year</option>
+                  <option value="BSOA - 3rd Year">BSOA - 3rd Year</option>
+                  <option value="BSOA - 4th Year">BSOA - 4th Year</option>
+                  <option value="CCS / Diploma Program">CCS / Diploma Program</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-stu-contact">Contact Number *</label>
+                <input type="text" id="reg-stu-contact" placeholder="e.g., 09171234567" required />
+              </div>
+            </div>
+
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="reg-stu-email">PTC Institutional Email *</label>
+                <input type="email" id="reg-stu-email" placeholder="name@paterostechnologicalcollege.edu.ph" required />
+              </div>
+
+              <div class="form-group">
+                <label for="reg-stu-pass">Create Password *</label>
+                <input type="password" id="reg-stu-pass" placeholder="Minimum 6 characters" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-stu-doc">Upload School ID or Certificate of Registration (COR) *</label>
+              <input type="file" id="reg-stu-doc" class="file-input-control" accept="image/*,.pdf" onchange="handleStudentDocUpload(event)" required />
+              <div id="reg-doc-status" class="field-hint">Accepted formats: JPG, PNG, or PDF (Required for System Admin verification)</div>
+            </div>
+
+            <!-- DATA PRIVACY CHECKBOX -->
+            <div class="checkbox-box">
+              <input type="checkbox" id="reg-stu-privacy" required />
+              <label for="reg-stu-privacy">
+                Under Republic Act No. 10173 (the Data Privacy Act of 2012), I consent to
+                <strong>PTCsafe Portal</strong> and Pateros Technological College Student Services
+                collecting and using my personal information and verification documents to verify my
+                account, manage incident reports, and provide campus safety and guidance support.
+              </label>
+            </div>
+
+            <div id="err-reg-student" class="error-box hidden"></div>
+
+            <button type="submit" class="btn-green-full">Submit Student Registration</button>
+          </form>
+
+          <!-- STUDENT SERVICES REGISTRATION FORM -->
+          <form id="form-register-services" class="hidden" onsubmit="handleServicesRegister(event)" novalidate>
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="reg-srv-name">Personnel Full Name *</label>
+                <input type="text" id="reg-srv-name" placeholder="e.g., Maria Santos, RGC" required />
+              </div>
+
+              <div class="form-group">
+                <label for="reg-srv-role">Official Student Services Role *</label>
+                <select id="reg-srv-role" required>
+                  <option value="">-- Select Official Role --</option>
+                  <option value="Guidance Office Personnel">Guidance Office Personnel</option>
+                  <option value="Student Council Personnel">Student Council Personnel</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="reg-srv-id">Personnel ID *</label>
+                <input type="text" id="reg-srv-id" class="uppercase-field" placeholder="e.g., GO-1001 or SC-2001" required />
+                <span class="field-hint">Use GO-XXXX (Guidance Office) or SC-XXXX (Student Council)</span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-srv-email">Official PTC Email *</label>
+                <input type="email" id="reg-srv-email" placeholder="personnel@paterostechnologicalcollege.edu.ph" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-srv-pass">Create Password *</label>
+              <input type="password" id="reg-srv-pass" placeholder="Minimum 6 characters" required />
+            </div>
+
+            <!-- DATA PRIVACY CHECKBOX -->
+            <div class="checkbox-box">
+              <input type="checkbox" id="reg-srv-privacy" required />
+              <label for="reg-srv-privacy">
+                Under Republic Act No. 10173 (the Data Privacy Act of 2012), I consent to
+                <strong>PTCsafe Portal</strong> collecting and using my official personnel information
+                for account verification, incident case management, and confidential student support operations.
+              </label>
+            </div>
+
+            <div id="err-reg-services" class="error-box hidden"></div>
+
+            <button type="submit" class="btn-green-full">Submit Personnel Registration</button>
+          </form>
+
+          <p class="login-footer-text">
+            Already have a verified account?
+            <a href="#login" onclick="backToHomeLogin(event)">Log In Here</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: STUDENT DASHBOARD (SIDEBAR LAYOUT)
+         ========================================================= -->
+    <section id="view-student-dashboard" class="view-section hidden">
+      <div class="container">
+        <div class="sidebar-shell">
+          <!-- LEFT SIDEBAR -->
+          <aside class="sidebar-panel box-card">
+            <div>
+              <div class="sidebar-profile">
+                <span class="role-badge">Verified Student</span>
+                <h2 id="stu-dash-name">Student Name</h2>
+                <p class="sidebar-meta">
+                  ID: <strong id="stu-dash-id"></strong><br />
+                  Program: <strong id="stu-dash-course"></strong><br />
+                  <span id="stu-dash-email"></span>
+                </p>
+              </div>
+
+              <nav class="sidebar-nav" aria-label="Student Portal Navigation">
+                <button type="button" id="stu-tab-reports" class="side-nav-btn active" onclick="switchStudentTab('reports')">
+                  My Incident Reports
+                </button>
+                <button type="button" id="stu-tab-new-report" class="side-nav-btn" onclick="switchStudentTab('new-report')">
+                  Report an Incident
+                </button>
+                <button type="button" id="stu-tab-counseling" class="side-nav-btn" onclick="switchStudentTab('counseling')">
+                  Counseling &amp; Safety Resources
+                </button>
+                <button type="button" id="stu-tab-notifications" class="side-nav-btn" onclick="switchStudentTab('notifications')">
+                  <span>Notifications</span>
+                  <span id="stu-notif-badge" class="notif-badge hidden">0</span>
+                </button>
+              </nav>
+            </div>
+
+            <div class="sidebar-footer-help">
+              <strong>Need Urgent Help?</strong><br />
+              PTC Guidance Office: Local 104<br />
+              Crisis Hotline: 1553 (24/7)
+            </div>
+          </aside>
+
+          <!-- RIGHT MAIN CONTENT AREA -->
+          <div class="sidebar-main">
+            <!-- TAB A: MY REPORTS -->
+            <div id="stu-panel-reports" class="tab-content">
+              <div class="summary-bar">
+                <div>Total Reports: <strong id="stu-count-total">0</strong></div>
+                <div>Pending Review: <strong id="stu-count-pending">0</strong></div>
+                <div>In Progress: <strong id="stu-count-progress">0</strong></div>
+                <div>Resolved: <strong id="stu-count-resolved">0</strong></div>
+              </div>
+
+              <div class="box-card workspace-main-card">
+                <div class="section-header-row">
+                  <h3>Submitted Incident Reports</h3>
+                  <button type="button" class="btn-green-sm" onclick="switchStudentTab('new-report')">
+                    + Submit New Report
+                  </button>
+                </div>
+                <div id="stu-reports-container"></div>
+              </div>
+            </div>
+
+            <!-- TAB B: REPORT AN INCIDENT -->
+            <div id="stu-panel-new-report" class="tab-content hidden">
+              <div class="box-card workspace-main-card">
+                <h3>Incident Report Form</h3>
+                <p class="small-muted">
+                  Provide accurate details about the incident. Your report will be reviewed confidentially by PTC Student Services.
+                </p>
+
+                <form id="form-incident-report" onsubmit="handleIncidentSubmit(event)">
+                  <div class="checkbox-box">
+                    <input type="checkbox" id="inc-anonymous" />
+                    <label for="inc-anonymous">
+                      <strong>Submit Anonymously</strong> — Hide my full name and Student ID from Student Services case reviewers.
+                    </label>
+                  </div>
+
+                  <div class="two-col-form">
+                    <div class="form-group">
+                      <label for="inc-category">Type of Incident / Bullying *</label>
+                      <select id="inc-category" required>
+                        <option value="">-- Select Incident Type --</option>
+                        <option value="Physical Bullying">Physical Bullying</option>
+                        <option value="Verbal / Psychological Bullying">Verbal / Psychological Bullying</option>
+                        <option value="Cyberbullying">Cyberbullying</option>
+                        <option value="Social / Relational Bullying">Social / Relational Bullying</option>
+                        <option value="Other Safety Concern">Other Safety Concern</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="inc-datetime">Date &amp; Time of Incident *</label>
+                      <input type="datetime-local" id="inc-datetime" required />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="inc-location">Location or Online Platform *</label>
+                    <input type="text" id="inc-location" placeholder="e.g., Main Building 3rd Floor, Canteen, or Messenger Group Chat" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="inc-description">Incident Description *</label>
+                    <textarea id="inc-description" rows="5" placeholder="Describe what happened, who was involved, and any witnesses..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="inc-evidence">Attach Evidence / Screenshot (Optional)</label>
+                    <input type="file" id="inc-evidence" class="file-input-control" accept="image/*,.pdf,.doc,.docx" onchange="handleEvidenceUpload(event)" />
+                    <span id="inc-evidence-status" class="field-hint">Optional: Attach photos, screenshots, or documents.</span>
+                  </div>
+
+                  <div class="form-actions-right">
+                    <button type="button" class="btn-outline" onclick="switchStudentTab('reports')">Cancel</button>
+                    <button type="submit" class="btn-green">Submit Incident Report</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- TAB C: COUNSELING & SAFETY RESOURCES -->
+            <div id="stu-panel-counseling" class="tab-content hidden">
+              <div class="two-col-layout">
+                <div class="box-card workspace-main-card">
+                  <h3>Request Guidance Counseling</h3>
+                  <form id="form-counseling" onsubmit="handleCounselingSubmit(event)">
+                    <div class="form-group">
+                      <label for="cons-topic">Consultation Topic *</label>
+                      <select id="cons-topic" required>
+                        <option value="">-- Select Topic --</option>
+                        <option value="Bullying / Incident Follow-Up">Bullying / Incident Follow-Up</option>
+                        <option value="Emotional & Mental Well-Being">Emotional &amp; Mental Well-Being</option>
+                        <option value="Peer / Interpersonal Conflict">Peer / Interpersonal Conflict</option>
+                        <option value="Academic & Personal Support">Academic &amp; Personal Support</option>
+                      </select>
+                    </div>
+
+                    <div class="two-col-form">
+                      <div class="form-group">
+                        <label for="cons-date">Preferred Date *</label>
+                        <input type="date" id="cons-date" required />
+                      </div>
+
+                      <div class="form-group">
+                        <label for="cons-mode">Session Mode *</label>
+                        <select id="cons-mode" required>
+                          <option value="In-Person (Guidance Office)">In-Person (Guidance Office)</option>
+                          <option value="Online Video / Audio Call">Online Video / Audio Call</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="cons-notes">Additional Notes (Optional)</label>
+                      <textarea id="cons-notes" rows="3" placeholder="Share any preferred schedule or details..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-green-full">Submit Counseling Request</button>
+                  </form>
+
+                  <hr class="section-divider" />
+                  <h4>My Counseling Requests</h4>
+                  <div id="stu-counseling-container"></div>
+                </div>
+
+                <div class="box-card workspace-main-card">
+                  <h3>Student Safety &amp; Anti-Bullying Resources</h3>
+                  <p class="small-muted">
+                    Under Republic Act No. 10627 (Anti-Bullying Act) and PTC Student Welfare Guidelines,
+                    students are protected against physical, verbal, social, and electronic bullying.
+                  </p>
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Office / Service</th>
+                        <th>Contact / Location</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>PTC Guidance Office</strong></td>
+                        <td>Local 104 (Ground Floor)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>PTC Student Council</strong></td>
+                        <td>Student Affairs Office</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Campus Security</strong></td>
+                        <td>(02) 8642-5100</td>
+                      </tr>
+                      <tr>
+                        <td><strong>NCMH Crisis Hotline</strong></td>
+                        <td>1553 (24/7 Free)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Pateros PNP WCPD</strong></td>
+                        <td>911 / (02) 8641-1225</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB D: NOTIFICATIONS -->
+            <div id="stu-panel-notifications" class="tab-content hidden">
+              <div class="box-card workspace-main-card">
+                <div class="section-header-row">
+                  <h3>Case Updates &amp; Notifications</h3>
+                  <button type="button" class="link-btn" onclick="markAllNotificationsRead()">Mark all as read</button>
+                </div>
+                <div id="stu-notifications-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: STUDENT SERVICES DASHBOARD (MATCHING SIDEBAR LAYOUT)
+         ========================================================= -->
+    <section id="view-services-dashboard" class="view-section hidden">
+      <div class="container">
+        <div class="sidebar-shell">
+          <!-- LEFT SIDEBAR -->
+          <aside class="sidebar-panel box-card">
+            <div>
+              <div class="sidebar-profile">
+                <span class="role-badge" id="srv-dash-role">Student Services Personnel</span>
+                <h2 id="srv-dash-name">Personnel Name</h2>
+                <p class="sidebar-meta">
+                  Personnel ID: <strong id="srv-dash-id"></strong><br />
+                  <span id="srv-dash-email"></span>
+                </p>
+              </div>
+
+              <nav class="sidebar-nav" aria-label="Student Services Navigation">
+                <button type="button" id="srv-tab-reports" class="side-nav-btn active" onclick="switchServicesTab('reports')">
+                  <span>Incident Reports</span>
+                  <span id="srv-pending-badge" class="notif-badge hidden">0</span>
+                </button>
+                <button type="button" id="srv-tab-counseling" class="side-nav-btn" onclick="switchServicesTab('counseling')">
+                  <span>Counseling Requests</span>
+                  <span id="srv-cons-badge" class="notif-badge hidden">0</span>
+                </button>
+                <button type="button" id="srv-tab-guidelines" class="side-nav-btn" onclick="switchServicesTab('guidelines')">
+                  Case Handling Guidelines
+                </button>
+              </nav>
+            </div>
+
+            <div class="sidebar-footer-help">
+              <strong>Confidentiality Notice</strong><br />
+              Anonymous reports hide student identity. Handle all case records under RA 10173.
+            </div>
+          </aside>
+
+          <!-- RIGHT MAIN CONTENT AREA -->
+          <div class="sidebar-main">
+            <div class="summary-bar">
+              <div>Total Reports: <strong id="srv-count-total">0</strong></div>
+              <div>Pending Review: <strong id="srv-count-pending">0</strong></div>
+              <div>Active / Referred: <strong id="srv-count-active">0</strong></div>
+              <div>Resolved: <strong id="srv-count-resolved">0</strong></div>
+            </div>
+
+            <!-- TAB A: INCIDENT REPORTS -->
+            <div id="srv-panel-reports" class="tab-content">
+              <div class="box-card workspace-main-card">
+                <div class="section-header-row">
+                  <h3>Submitted Student Incident Reports</h3>
+                  <div>
+                    <label for="srv-status-filter" class="inline-label">Filter:</label>
+                    <select id="srv-status-filter" class="inline-select" onchange="renderServicesDashboard()">
+                      <option value="ALL">All Reports</option>
+                      <option value="Pending Review">Pending Review</option>
+                      <option value="Under Investigation">Under Investigation</option>
+                      <option value="Referred to Guidance">Referred to Guidance</option>
+                      <option value="More Info Requested">More Info Requested</option>
+                      <option value="Resolved">Resolved</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="srv-reports-container"></div>
+              </div>
+            </div>
+
+            <!-- TAB B: COUNSELING REQUESTS -->
+            <div id="srv-panel-counseling" class="tab-content hidden">
+              <div class="box-card workspace-main-card">
+                <div class="section-header-row">
+                  <h3>Student Counseling Requests</h3>
+                </div>
+                <div id="srv-counseling-container"></div>
+              </div>
+            </div>
+
+            <!-- TAB C: CASE HANDLING GUIDELINES -->
+            <div id="srv-panel-guidelines" class="tab-content hidden">
+              <div class="box-card workspace-main-card">
+                <h3>Student Services Case Handling Protocol</h3>
+                <p class="small-muted">
+                  Standard operating workflow for Guidance Office and Student Council personnel reviewing PTCsafe Portal submissions.
+                </p>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width:28%;">Case Status</th>
+                      <th>Required Action &amp; Student Notification</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Pending Review</strong></td>
+                      <td>Initial intake status upon student submission. Review incident details and attached evidence promptly.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Under Investigation</strong></td>
+                      <td>Case is actively being verified by Student Services personnel. Add initial counselor notes for transparency.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Referred to Guidance</strong></td>
+                      <td>Escalated to a Registered Guidance Counselor (RGC) for formal intervention or mediation.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>More Info Requested</strong></td>
+                      <td>Notifies the student to append additional details, witnesses, or screenshots via their report modal.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Resolved</strong></td>
+                      <td>Marks the case closed after appropriate intervention, counseling, or institutional action has been completed.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: SYSTEM ADMIN DASHBOARD (MATCHING SIDEBAR LAYOUT)
+         ========================================================= -->
+    <section id="view-admin-dashboard" class="view-section hidden">
+      <div class="container">
+        <div class="sidebar-shell">
+          <!-- LEFT SIDEBAR -->
+          <aside class="sidebar-panel box-card">
+            <div>
+              <div class="sidebar-profile">
+                <span class="role-badge">System Administrator</span>
+                <h2 id="adm-dash-name">PTC System Admin</h2>
+                <p class="sidebar-meta">
+                  Admin ID: <strong id="adm-dash-id">ADMIN-001</strong><br />
+                  Account &amp; COR Verification
+                </p>
+              </div>
+
+              <nav class="sidebar-nav" aria-label="System Admin Navigation">
+                <button type="button" id="adm-tab-ALL" class="side-nav-btn active" onclick="switchAdminFilterTab('ALL')">
+                  All Registered Users
+                </button>
+                <button type="button" id="adm-tab-Pending" class="side-nav-btn" onclick="switchAdminFilterTab('Pending')">
+                  <span>Pending Verification</span>
+                  <span id="adm-pending-badge" class="notif-badge hidden">0</span>
+                </button>
+                <button type="button" id="adm-tab-Approved" class="side-nav-btn" onclick="switchAdminFilterTab('Approved')">
+                  Approved Accounts
+                </button>
+                <button type="button" id="adm-tab-Rejected" class="side-nav-btn" onclick="switchAdminFilterTab('Rejected')">
+                  Rejected / Suspended
+                </button>
+              </nav>
+            </div>
+
+            <div class="sidebar-footer-help">
+              <strong>Verification Reminder</strong><br />
+              Inspect each student's uploaded School ID or COR before approving login access.
+            </div>
+          </aside>
+
+          <!-- RIGHT MAIN CONTENT AREA -->
+          <div class="sidebar-main">
+            <div class="summary-bar">
+              <div>Total Registered Users: <strong id="adm-count-total">0</strong></div>
+              <div>Pending Verification: <strong id="adm-count-pending">0</strong></div>
+              <div>Approved Accounts: <strong id="adm-count-approved">0</strong></div>
+              <div>Rejected Accounts: <strong id="adm-count-rejected">0</strong></div>
+            </div>
+
+            <div class="box-card workspace-main-card">
+              <div class="section-header-row">
+                <h3 id="adm-table-heading">All Registered Students &amp; Student Services Personnel</h3>
+              </div>
+              <p class="small-muted">
+                Click <strong>View Details &amp; Document</strong> to inspect all student registration details and preview their uploaded School ID or Certificate of Registration (COR).
+              </p>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID Number</th>
+                      <th>Full Name</th>
+                      <th>Role / Course</th>
+                      <th>Email &amp; Contact</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adm-users-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <span>&copy; 2026 PTCsafe Portal — Pateros Technological College</span>
+      <span>Web-Based Anti-Bullying and Violence Reporting &amp; Monitoring System</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: STUDENT REPORT DETAILS & APPEND INFO -->
+  <div id="modal-stu-report" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="section-header-row">
+        <h3>Incident Report Details</h3>
+        <button type="button" class="close-btn" onclick="closeModal('modal-stu-report')">&times;</button>
+      </div>
+      <div id="modal-stu-report-body"></div>
+      <form onsubmit="handleStudentAddUpdate(event)" class="modal-footer-form">
+        <input type="hidden" id="modal-stu-report-id" />
+        <div class="form-group">
+          <label for="modal-stu-new-note">Add Additional Information / Follow-up Details:</label>
+          <textarea id="modal-stu-new-note" rows="3" placeholder="Enter additional details for Student Services..." required></textarea>
+        </div>
+        <div class="form-actions-right">
+          <button type="button" class="btn-outline" onclick="closeModal('modal-stu-report')">Close</button>
+          <button type="submit" class="btn-green">Save Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: STUDENT SERVICES CASE REVIEW -->
+  <div id="modal-srv-review" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="section-header-row">
+        <h3>Review &amp; Update Incident Case</h3>
+        <button type="button" class="close-btn" onclick="closeModal('modal-srv-review')">&times;</button>
+      </div>
+      <div id="modal-srv-review-body"></div>
+      <form onsubmit="handleServicesReviewSubmit(event)" class="modal-footer-form">
+        <input type="hidden" id="modal-srv-report-id" />
+        <div class="form-group">
+          <label for="modal-srv-status">Case Status:</label>
+          <select id="modal-srv-status" required>
+            <option value="Pending Review">Pending Review</option>
+            <option value="Under Investigation">Under Investigation</option>
+            <option value="Referred to Guidance">Referred to Guidance</option>
+            <option value="More Info Requested">More Info Requested (Notify Student)</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modal-srv-notes">Counselor / Personnel Notes:</label>
+          <textarea id="modal-srv-notes" rows="3" placeholder="Write case notes or instructions for the student..."></textarea>
+        </div>
+        <div class="form-actions-right">
+          <button type="button" class="btn-outline" onclick="closeModal('modal-srv-review')">Cancel</button>
+          <button type="submit" class="btn-green">Save &amp; Notify Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SYSTEM ADMIN STUDENT DETAILS & COR/ID INSPECTOR -->
+  <div id="modal-adm-inspect" class="modal-overlay hidden">
+    <div class="modal-card modal-wide">
+      <div class="section-header-row">
+        <h3>Registered Account Details &amp; Verification Document</h3>
+        <button type="button" class="close-btn" onclick="closeModal('modal-adm-inspect')">&times;</button>
+      </div>
+      <div id="modal-adm-inspect-body"></div>
+      <div id="modal-adm-inspect-actions" class="form-actions-right modal-footer-form"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
